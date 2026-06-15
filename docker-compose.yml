@@ -1,0 +1,30 @@
+# Поднимает Selenoid (с браузерами в контейнерах) и контейнер с тестами.
+services:
+  selenoid:
+    image: aerokube/selenoid:1.11.2
+    container_name: selenoid
+    ports:
+      - "4444:4444"
+    volumes:
+      # Конфиг браузеров.
+      - ./browsers.json:/etc/selenoid/browsers.json
+      # Сокет Docker — Selenoid сам поднимает контейнеры браузеров
+      - /var/run/docker.sock:/var/run/docker.sock
+      # Папка для видео .
+      - ./selenoid/video:/opt/selenoid/video
+    environment:
+      - OVERRIDE_VIDEO_OUTPUT_DIR=${PWD}/selenoid/video
+      - BROWSERS_JSON=/etc/selenoid/browsers.json   
+    command: ["-conf", "/etc/selenoid/browsers.json", "-video-output-dir", "/opt/selenoid/video"]
+
+  tests:
+    build: .
+    container_name: sprint9_tests
+    depends_on:
+      - selenoid
+    environment:
+      # Внутри сети compose Selenoid доступен по имени сервиса.
+      - SELENOID_URI=http://selenoid:4444/wd/hub
+    volumes:
+      # Результаты Allure пишутся на хост.
+      - ./allure-results:/app/allure-results

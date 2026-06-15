@@ -1,0 +1,12 @@
+{
+  "chrome": {
+    "default": "131.0",
+    "versions": {
+      "128.0": {
+        "image": "selenoid/chrome:131.0",
+        "port": "4444",
+        "path": "/"
+      }
+    }
+  }
+}

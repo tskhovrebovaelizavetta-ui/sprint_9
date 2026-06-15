@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.git/
+.gitignore
+.github/
+allure-results/
+allure-report/
+selenoid/
+.vscode/
+.idea/
+*.md
